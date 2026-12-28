@@ -1,72 +1,26 @@
-<p align="center"><img src="docs/icon.png" width="160" alt="A cartoon hamster looking out of his burrow"></p>
-
 # Whack-a-Hamster
 
-Whack-a-mole for the nine screen keys of the Logitech MX Creative Keypad, starring hamsters. The moles were on a break.
+<!-- Project metadata: read by the project tools, hidden when the README is rendered.
+**Keywords:** Whack-a-Hamster, whack-a-mole, hamster game, MX Creative Keypad, MX Creative Console, Logitech, LCD keys, macOS app, Swift, HID++, notarised, open source
+**Status:** Active
+**Start Date:** 2026-12-28
+**Last Updated:** 2026-12-28
+**Repository:** https://github.com/andybateman/whack-a-hamster
+-->
 
-It's a small Mac app. The game plays on the keypad itself, so you hit real buttons with real hamsters on them. (Real buttons. Drawn hamsters.)
+A small Mac app that plays whack-a-mole on the screen keys of the Logitech MX Creative Keypad, starring hamsters.
 
-<p align="center"><img src="docs/panel.jpg" width="420" alt="The keypad showing the end of a game: score 144, a new best, with a hamster dancing"></p>
+## Why
 
-![The game's screens: hamsters and bunnies in play, then the title screen in Light, Random and Dark](docs/screens.png)
+Nine little screens you can hit. It would have been rude not to.
 
-## What you need
+## Status
 
-- The keypad half of a Logitech **MX Creative Console**, plugged in by USB. The dial isn't used.
-- A Mac with macOS 13 or later, Apple or Intel.
+Released, signed and notarised. The version is in `VERSION`. Tested on one keypad and one Apple Mac (as at 2026-12-28).
 
-I've only been able to test it on one keypad (firmware 66.00.0017) and one Apple Mac on macOS 27. If yours behaves differently, please open an issue.
+## Where things live
 
-## Getting it
-
-Download the zip from the [latest release](https://github.com/andybateman/whack-a-hamster/releases/latest), unzip it and drag Whack-a-Hamster to your Applications folder. Apple has checked it for malware (they call it notarising), so it opens without a fuss.
-
-## Playing
-
-1. Open the app. The game appears on the keypad.
-2. Press any picture button apart from Light, Random, Dark and Best.
-3. Hit the hamsters before they hide. Letting one get away or hitting an empty burrow costs a life. You have three.
-4. **Don't hit the bunny.** She costs a life too. Past 100 points she may be wearing a hamster onesie, so check for ears.
-
-It starts gently and gets very hard by 200.
-
-| Button | Title screen | In a game | Last screen |
-|---|---|---|---|
-| Left page button | Previous look, hold to quit | Quit | Quit |
-| Right page button | Next look | Stop and see the score | Back to the title |
-| Best score | Hold to reset | | Hold to reset |
-
-Reaction times run from the keypad accepting the hamster's picture to your press reaching the Mac. Any delay inside the keypad itself is included, as I can't measure it.
-
-## Logi Options+
-
-Leave it running if you like. The game borrows the keypad while it's open and gives it back when you quit. Your mouse carries on as normal.
-
-The hamsters stop dancing after 30 seconds without a press, to save power. They start again at the next one.
-
-If macOS asks for Input Monitoring, that's so the app can read the keypad's buttons. It doesn't read your keyboard.
-
-If the app says something else has the keypad, quit that app and the game takes over by itself.
-
-## Building it yourself
-
-You need Xcode or its command line tools.
-
-```sh
-./build.sh
-open build/Whack-a-Hamster.app
-```
-
-The code comes in three parts: `OpenKeypad` talks to the keypad, `Hamsters` is the game and every hamster in it (they're drawn in code) and `WhackAHamster` is the app's window.
-
-## Privacy
-
-It doesn't use the network. It keeps two small files, your best score and your chosen look, in `~/Library/Application Support/Whack-a-Hamster`.
-
-## Thanks
-
-To Julusian for [node-logitech-mx-creative-console](https://github.com/Julusian/node-logitech-mx-creative-console), whose code taught me how the keypad talks. None of it is copied here.
-
-This is an unofficial project. Logitech didn't make it, doesn't support it and hasn't approved it. Logitech, MX and Logi Options+ are its trademarks.
-
-[MIT licence](LICENSE). No hamsters were harmed, only mildly inconvenienced.
+- [.github/README.md](.github/README.md): the guide, which is what GitHub shows
+- `Sources/`: `OpenKeypad` talks to the keypad, `Hamsters` is the game and `WhackAHamster` is the window
+- `build.sh`: tests, builds, signs and notarises
+- [CHANGELOG.md](CHANGELOG.md): history
