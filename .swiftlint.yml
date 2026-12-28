@@ -1,0 +1,9 @@
+# Short names and long lines are the house style. This keeps the lint for things that could bite.
+disabled_rules: [identifier_name, large_tuple, trailing_comma]
+line_length: 200
+included: [Sources, Tests]
+# The game is one big switch of buttons and the driver is one class with two threads. Splitting them would only move the joke away from the punchline.
+cyclomatic_complexity: 20
+function_parameter_count: 6
+file_length: 450
+type_body_length: 370
