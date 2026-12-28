@@ -19,7 +19,13 @@ I've only been able to test it on one keypad (firmware 66.00.0017) and one Apple
 
 ## Getting it
 
-Download the zip from the [latest release](https://github.com/andybateman/whack-a-hamster/releases/latest), unzip it and drag Whack-a-Hamster to your Applications folder. Apple has checked it for malware (they call it notarising), so it opens without a fuss.
+With [Homebrew](https://brew.sh):
+
+```sh
+brew install --cask andybateman/tap/whack-a-hamster
+```
+
+Or download the zip from the [latest release](https://github.com/andybateman/whack-a-hamster/releases/latest), unzip it and drag Whack-a-Hamster to your Applications folder. Apple has checked it for malware (they call it notarising), so it opens without a fuss.
 
 ## Playing
 
