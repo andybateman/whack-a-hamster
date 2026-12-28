@@ -17,6 +17,10 @@ It's a small Mac app. The game plays on the keypad itself, so you hit real butto
 
 I've only been able to test it on one keypad (firmware 66.00.0017) and one Apple Mac on macOS 27. If yours behaves differently, please open an issue.
 
+## Getting it
+
+Download the zip from the [latest release](https://github.com/andybateman/whack-a-hamster/releases/latest), unzip it and drag Whack-a-Hamster to your Applications folder. Apple has checked it for malware (they call it notarising), so it opens without a fuss.
+
 ## Playing
 
 1. Open the app. The game appears on the keypad.
