@@ -2,6 +2,8 @@
 # Tests, then builds "Whack-a-Hamster.app" for Apple and Intel Macs into build/.
 # NOTARY="login name" as well sends it to Apple to be checked, staples the answer on and zips it for a release.
 # SIGN="Developer ID Application: ..." signs it properly. Without that it's signed for this Mac only, which is all you need to play.
+# OUT=/somewhere/else builds there instead. Wanted when this folder is synced (iCloud, Seafile): syncing tags the files and codesign
+# turns a tagged app away as "detritus". Rude, but it has a point.
 set -e
 cd "${0:A:h}"
 version=$(<VERSION) scratch=${SCRATCH:-.build} out=${OUT:-build}

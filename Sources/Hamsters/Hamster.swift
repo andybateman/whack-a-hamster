@@ -217,7 +217,7 @@ public enum Hamster {
             let rise = min(1, (t + 0.05) / 0.12), sink = min(1, max(0, (seconds - t) / 0.16)), bounce = t < 0.3 ? sin(t / 0.3 * .pi) * 0.08 : 0
             return scene(g, Pose(up: min(rise, sink) + bounce, blink: (0.55...0.65).contains(t), look: t < 0.3 ? 0 : sin((t - 0.3) * 7),
                 tilt: sin(t * 9) * 0.05, bunny: who == .bunny, disguise: who == .disguised, critter: critter))
-        } + settles(g) + [scene(g)])
+        } + [scene(g)]) // no ripples here: a hit or a getaway always takes over before the end, and each has its own
     }
 
     /// Ways for a hamster to have a bad day. All of them are back at work within the second.

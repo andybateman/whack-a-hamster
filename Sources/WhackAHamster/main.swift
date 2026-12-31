@@ -56,6 +56,11 @@ struct Panel: View {
                 rule("pawprint.fill", "Press Possums on the title screen to swap the hamsters for possums. Same rules, greyer.")
                 rule("circle.lefthalf.filled", "Press Light, Random or Dark on the title screen to change the scenery.")
                 rule("arrow.uturn.backward", "Hold the best score to reset it.")
+                HStack(alignment: .firstTextBaseline, spacing: 10) {
+                    Image(systemName: "iphone").frame(width: 20).foregroundStyle(.orange).accessibilityHidden(true)
+                    // A link inside the words. A Link view comes out of the README's picture as a yellow no-entry sign, which isn't the welcome we're after.
+                    Text(.init("Away from the keypad? [Play it on your phone](https://www.andybateman.com/hamster/)."))
+                }
             }
         }
         .padding(24).frame(width: 460, alignment: .leading)
