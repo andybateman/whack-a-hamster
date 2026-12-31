@@ -10,6 +10,10 @@ It's a small Mac app. The game plays on the keypad itself, so you hit real butto
 
 ![The game's screens: hamsters and bunnies in play, then the title screen in Light, Random and Dark](../docs/screens.png)
 
+## No keypad? Play it on your phone
+
+There's a web version at [andybateman.com/hamster](https://www.andybateman.com/hamster/): the same rules and the same drawings, with the nine keys on your screen. It has the tune from the keypad's story video and a noise for every way a hamster can have a bad day.
+
 ## What you need
 
 - The keypad half of a Logitech **MX Creative Console**, plugged in by USB. The dial isn't used.
@@ -30,16 +34,25 @@ Or download the zip from the [latest release](https://github.com/andybateman/wha
 ## Playing
 
 1. Open the app. The game appears on the keypad.
-2. Press any picture button apart from Light, Random, Dark and Best.
+2. Press any picture button apart from Possums, Light, Random, Dark and Best.
 3. Hit the hamsters before they hide. Letting one get away or hitting an empty burrow costs a life. You have three.
 4. **Don't hit the bunny.** She costs a life too. Past 100 points she may be wearing a hamster onesie, so check for ears.
 
 It starts gently and gets very hard by 200.
 
+### Possum mode
+
+Press **Possums** on the title screen and every hamster becomes a possum, popping out of a green water tank. It turns gold when they're in, and it's remembered for next time. The rules and the best score are the same. The bunny stays a bunny, though past 100 her onesie is a possum one.
+
+It's there for the New Zealanders, where possums are a pest and whacking them is close to a civic duty. The tank is from life: one turned up in ours.
+
+![Possum mode: possums and bunnies in water tanks, then the title screen with Possums switched on](../docs/possums.png)
+
 | Button | Title screen | In a game | Last screen |
 |---|---|---|---|
 | Left page button | Previous look, hold to quit | Quit | Quit |
 | Right page button | Next look | Stop and see the score | Back to the title |
+| Possums | Hamsters or possums | | |
 | Best score | Hold to reset | | Hold to reset |
 
 Reaction times run from the keypad accepting the hamster's picture to your press reaching the Mac. Any delay inside the keypad itself is included, as I can't measure it.
@@ -63,11 +76,11 @@ You need Xcode or its command line tools.
 open build/Whack-a-Hamster.app
 ```
 
-The code comes in three parts: `OpenKeypad` talks to the keypad, `Hamsters` is the game and every hamster in it (they're drawn in code) and `WhackAHamster` is the app's window.
+The code comes in three parts: `OpenKeypad` talks to the keypad, `Hamsters` is the game and every hamster in it (they're drawn in code) and `WhackAHamster` is the app's window. `web/index.html` is the phone version, one file with no build step: the rules and drawings again in JavaScript, so a change to either wants making in both.
 
 ## Privacy
 
-It doesn't use the network. It keeps two small files, your best score and your chosen look, in `~/Library/Application Support/Whack-a-Hamster`.
+It doesn't use the network. It keeps three small files, your best score, your chosen look and whether the possums are in, in `~/Library/Application Support/Whack-a-Hamster`.
 
 ## Thanks
 

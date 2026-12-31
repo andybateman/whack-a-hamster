@@ -7,21 +7,21 @@ struct Look: Sendable {
     /// Everything that can happen on one kind of ground.
     struct Patch: Sendable {
         let ground: Ground, still: CGImage, hits: [Film?], gotAway: Film?, wrong: Film?, hurt: Film?
-        init(_ g: Ground) {
-            ground = g; still = Hamster.scene(g); hits = Hamster.Hit.allCases.map { Hamster.hit($0, on: g) }
-            gotAway = Hamster.miss(gotAway: true, on: g); wrong = Hamster.miss(gotAway: false, on: g); hurt = Hamster.hurt(on: g)
+        init(_ g: Ground, _ critter: Critter) {
+            ground = g; still = Hamster.scene(g); hits = Hamster.Hit.allCases.map { Hamster.hit($0, as: critter, on: g) }
+            gotAway = Hamster.miss(gotAway: true, as: critter, on: g); wrong = Hamster.miss(gotAway: false, on: g); hurt = Hamster.hurt(on: g)
         }
     }
     enum Paint { case blue, grey, green, pink, gold }
 
-    let mode: Mode, patches: [Patch], dancers: [Film?], dizzy: Film?, friend: Film?, counts: [Film?]
+    let mode: Mode, critter: Critter, patches: [Patch], dancer: Film?, dizzy: Film?, friend: Film?, counts: [Film?]
 
-    init(_ mode: Mode) {
-        let grounds = mode == .light ? Ground.light : mode == .dark ? Ground.dark : Ground.all
-        self.mode = mode
-        patches = Look.together(grounds.count) { Patch(grounds[$0]) }
-        dancers = [0.0, 2].enumerated().map { Hamster.dance($1, on: grounds[$0 + 1]) }
-        dizzy = Hamster.dizzy(on: grounds[1])
+    init(_ mode: Mode, _ critter: Critter = .hamster) {
+        let grounds = (mode == .light ? Ground.light : mode == .dark ? Ground.dark : Ground.all).map { $0.withTank(critter == .possum) }
+        self.mode = mode; self.critter = critter
+        patches = Look.together(grounds.count) { Patch(grounds[$0], critter) }
+        dancer = Hamster.dance(as: critter, on: grounds[1])
+        dizzy = Hamster.dizzy(as: critter, on: grounds[1])
         friend = Hamster.dance(1, bunny: true, on: grounds[4])
         counts = (1...3).map { Hamster.land(Look.card("\($0)", .blue, mode)) }
     }

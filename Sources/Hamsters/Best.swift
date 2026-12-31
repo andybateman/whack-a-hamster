@@ -30,3 +30,17 @@ enum Mode: String, CaseIterable {
         try? rawValue.write(to: Mode.file, atomically: true, encoding: .utf8)
     }
 }
+
+/// Who lives in the burrows, remembered for next time. Possums are for the New Zealanders, who have had quite enough of them.
+public enum Critter: String, Sendable {
+    case hamster, possum
+
+    private static let file = Best.usual.file.deletingLastPathComponent().appendingPathComponent("critter")
+    static var saved: Critter { (try? String(contentsOf: file, encoding: .utf8)).flatMap { Critter(rawValue: $0) } ?? .hamster }
+    /// The other lot. There are only two, so it's less of a choice than a swap.
+    var other: Critter { self == .hamster ? .possum : .hamster }
+    func save() {
+        try? FileManager.default.createDirectory(at: Critter.file.deletingLastPathComponent(), withIntermediateDirectories: true)
+        try? rawValue.write(to: Critter.file, atomically: true, encoding: .utf8)
+    }
+}

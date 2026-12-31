@@ -1,10 +1,10 @@
 # Whack-a-Hamster
 
 <!-- Project metadata: read by the project tools, hidden when the README is rendered.
-**Keywords:** Whack-a-Hamster, whack-a-mole, hamster game, MX Creative Keypad, MX Creative Console, Logitech, LCD keys, macOS app, Swift, HID++, notarised, open source
+**Keywords:** Whack-a-Hamster, whack-a-mole, hamster game, possum mode, web version, MX Creative Keypad, MX Creative Console, Logitech, LCD keys, macOS app, Swift, HID++, notarised, open source
 **Status:** Active
 **Start Date:** 2026-12-28
-**Last Updated:** 2026-12-28
+**Last Updated:** 2026-12-31
 **Repository:** https://github.com/andybateman/whack-a-hamster
 -->
 
@@ -22,5 +22,6 @@ Released, signed and notarised. The version is in `VERSION`. Tested on one keypa
 
 - [.github/README.md](.github/README.md): the guide, which is what GitHub shows
 - `Sources/`: `OpenKeypad` talks to the keypad, `Hamsters` is the game and `WhackAHamster` is the window
+- `web/index.html`: the phone version, one self-contained file, live at https://www.andybateman.com/hamster/ (copy it to `hamster/index.html` in the site repository)
 - `build.sh`: tests, builds, signs and notarises
 - [CHANGELOG.md](CHANGELOG.md): history

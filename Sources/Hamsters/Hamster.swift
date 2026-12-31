@@ -7,7 +7,7 @@ public enum Hamster {
     static let size = 118, fps = 24.0
     private static let full = CGRect(x: 0, y: 0, width: 118, height: 118), burrow = CGRect(x: 10, y: 8, width: 98, height: 36)
 
-    struct Pose { var up = 1.0, blink = false, look = 0.0, tilt = 0.0, squash = 0.0, dizzy = false, grin = false, bunny = false, sad = false, disguise = false }
+    struct Pose { var up = 1.0, blink = false, look = 0.0, tilt = 0.0, squash = 0.0, dizzy = false, grin = false, bunny = false, sad = false, disguise = false, critter = Critter.hamster }
 
     private static func colour(_ r: Double, _ g: Double, _ b: Double, _ a: Double = 1) -> CGColor { CGColor(srgbRed: r, green: g, blue: b, alpha: a) }
     private static func oval(_ c: CGContext, _ x: Double, _ y: Double, _ w: Double, _ h: Double, _ k: CGColor) {
@@ -27,9 +27,22 @@ public enum Hamster {
 
     private static func paint(_ c: CGContext, _ g: Ground, _ pose: Pose?) {
         g.draw(c)
-        oval(c, burrow.midX, burrow.midY, burrow.width + 12, burrow.height + 10, colour(0.50, 0.33, 0.17))
-        oval(c, burrow.midX, burrow.midY, burrow.width, burrow.height, colour(0.13, 0.07, 0.03))
-        if let pose, pose.bunny || pose.disguise { drawBunny(pose, c) } else if let pose { draw(pose, c) }
+        if g.tank { drawTank(c) } else {
+            oval(c, burrow.midX, burrow.midY, burrow.width + 12, burrow.height + 10, colour(0.50, 0.33, 0.17))
+            oval(c, burrow.midX, burrow.midY, burrow.width, burrow.height, colour(0.13, 0.07, 0.03))
+        }
+        if let pose, pose.bunny || pose.disguise { drawBunny(pose, c) } else if let pose, pose.critter == .possum { drawPossum(pose, c) } else if let pose { draw(pose, c) }
+    }
+
+    /// The water tank, seen from just above: the barrel going off the bottom of the key, its rim, and water with a bit of sky in it.
+    /// The opening is the burrow's size exactly, so whoever climbs out is cut off at the same lip. Tanks for the memories.
+    private static func drawTank(_ c: CGContext) {
+        c.setFillColor(colour(0.07, 0.33, 0.27)); c.fill(CGRect(x: burrow.minX - 6, y: 0, width: burrow.width + 12, height: burrow.midY))
+        oval(c, burrow.midX, burrow.midY, burrow.width + 12, burrow.height + 10, colour(0.14, 0.50, 0.41))
+        oval(c, burrow.midX, burrow.midY, burrow.width + 4, burrow.height + 3, colour(0.05, 0.25, 0.21))
+        oval(c, burrow.midX, burrow.midY, burrow.width, burrow.height, colour(0.05, 0.12, 0.17))
+        oval(c, burrow.midX + 14, burrow.midY - 6, 50, 11, colour(0.36, 0.50, 0.62, 0.55))
+        oval(c, burrow.midX - 26, burrow.midY + 5, 14, 4, colour(0.36, 0.50, 0.62, 0.4))
     }
 
     /// Grass, a burrow and whoever's in it.
@@ -71,6 +84,43 @@ public enum Hamster {
         for x in [-23.0, 23] { oval(c, x, -29, 17, 13, pink) }
     }
 
+    /// The possum, for possum mode: grey, pointy ears, a stripe down his nose and a tail he's rather proud of. Playing possum won't save him.
+    private static func drawPossum(_ p: Pose, _ c: CGContext) {
+        c.saveGState(); defer { c.restoreGState() }
+        let window = CGMutablePath()
+        window.addRect(CGRect(x: 0, y: burrow.midY, width: 118, height: 118)); window.addEllipse(in: burrow)
+        c.addPath(window); c.clip()
+        c.translateBy(x: 59, y: 60 - (1 - p.up) * 88); c.rotate(by: p.tilt); c.scaleBy(x: 1 + p.squash * 0.25, y: 1 - p.squash * 0.35)
+        let fur = colour(0.60, 0.60, 0.66), dark = colour(0.33, 0.33, 0.39), pale = colour(0.93, 0.92, 0.90), pink = colour(0.98, 0.62, 0.68), ink = colour(0.08, 0.07, 0.10)
+        c.saveGState(); c.translateBy(x: 37, y: -14); c.rotate(by: -0.45); oval(c, 0, 0, 20, 52, colour(0.16, 0.15, 0.18)); c.restoreGState() // the tail, bushy and black
+        oval(c, 0, -32, 70, 70, fur); oval(c, 0, -36, 42, 54, pale)
+        for side in [-1.0, 1] {
+            c.saveGState(); c.translateBy(x: side * 25, y: 26); c.rotate(by: side * -0.38)
+            oval(c, 0, 10, 24, 38, dark); oval(c, 0, 9, 12, 25, pink); c.restoreGState()
+        }
+        oval(c, 0, 4, 78, 62, fur)
+        oval(c, 0, 25, 9, 22, dark)
+        oval(c, 0, -10, 46, 34, pale)
+        for x in [-27.0, 27] { oval(c, x, -6, 12, 8, colour(1, 0.55, 0.60, 0.6)) }
+        for x in [-17.0, 17] {
+            c.setStrokeColor(ink); c.setLineWidth(3.5); c.setLineCap(.round)
+            if p.dizzy {
+                for d in [-5.0, 5] { c.move(to: CGPoint(x: x - 5, y: 12 - d)); c.addLine(to: CGPoint(x: x + 5, y: 12 + d)) }
+                c.strokePath()
+            } else if p.blink {
+                c.move(to: CGPoint(x: x - 6, y: 11)); c.addLine(to: CGPoint(x: x + 6, y: 11)); c.strokePath()
+            } else {
+                oval(c, x + p.look * 2, 12, 15, 18, ink); oval(c, x + p.look * 4 + 2, 16, 5, 5, colour(1, 1, 1))
+            }
+        }
+        c.setStrokeColor(dark); c.setLineWidth(1.5)
+        for side in [-1.0, 1] { for lift in [-4.0, 2] { c.move(to: CGPoint(x: side * 12, y: -8)); c.addLine(to: CGPoint(x: side * 34, y: -8 + lift)) } }
+        c.strokePath()
+        if p.grin || p.dizzy { oval(c, 0, -15, 14, p.dizzy ? 10 : 13, colour(0.45, 0.10, 0.10)) }
+        oval(c, 0, -3, 14, 10, pink)
+        for x in [-23.0, 23] { oval(c, x, -29, 17, 13, pink) }
+    }
+
     /// The one we like. White, long ears and a bow, so nobody can say they weren't warned. Bonking bunnies is a bad hare day.
     private static func drawBunny(_ p: Pose, _ c: CGContext) {
         c.saveGState(); defer { c.restoreGState() }
@@ -79,13 +129,13 @@ public enum Hamster {
         c.addPath(window); c.clip()
         c.translateBy(x: 59, y: (p.disguise ? 45 : 50) - (1 - p.up) * 92); c.rotate(by: p.tilt); c.scaleBy(x: 1 + p.squash * 0.25, y: 1 - p.squash * 0.35)
         let fur = colour(0.98, 0.97, 1), shade = colour(0.84, 0.84, 0.92), pink = colour(1, 0.60, 0.72), ink = colour(0.10, 0.06, 0.12)
-        let suit = colour(0.88, 0.58, 0.24)
+        let possum = p.critter == .possum, suit = possum ? colour(0.60, 0.60, 0.66) : colour(0.88, 0.58, 0.24)
         oval(c, 0, -30, p.disguise ? 72 : 60, 66, p.disguise ? suit : shade)
         for side in [-1.0, 1] {
             c.saveGState(); c.translateBy(x: side * (p.disguise ? 13 : 15), y: p.disguise ? 32 : 24); c.rotate(by: side * (p.sad ? -1.5 : -0.16)) // ears tell you everything
             oval(c, 0, 18, 19, 48, fur); oval(c, 0, 17, 9, 35, pink); c.restoreGState()
         }
-        if p.disguise { drawHood(c, suit, ink) }
+        if p.disguise { drawHood(c, suit, ink, possum) }
         oval(c, 0, p.disguise ? -3 : 4, p.disguise ? 60 : 68, p.disguise ? 44 : 56, fur)
         c.translateBy(x: 0, y: p.disguise ? -5 : 0)
         for x in [-15.0, 15] {
@@ -106,9 +156,10 @@ public enum Hamster {
     }
 
     /// A hamster onesie: his face on the hood, his ears on top and his paws at the front. Her own ears are where the plan falls down.
-    private static func drawHood(_ c: CGContext, _ suit: CGColor, _ ink: CGColor) {
-        let trim = colour(0.62, 0.36, 0.13), cream = colour(1, 0.93, 0.80), pink = colour(0.98, 0.62, 0.62)
-        for x in [-33.0, 33] { oval(c, x, 34, 27, 27, trim); oval(c, x, 33, 16, 16, pink) }
+    /// In possum mode it's a possum onesie, with pointier ears. Same tailor.
+    private static func drawHood(_ c: CGContext, _ suit: CGColor, _ ink: CGColor, _ possum: Bool) {
+        let trim = possum ? colour(0.33, 0.33, 0.39) : colour(0.62, 0.36, 0.13), cream = possum ? colour(0.93, 0.92, 0.90) : colour(1, 0.93, 0.80), pink = colour(0.98, 0.62, 0.62)
+        for x in [-33.0, 33] { oval(c, x, possum ? 38 : 34, possum ? 22 : 27, possum ? 34 : 27, trim); oval(c, x, possum ? 37 : 33, possum ? 11 : 16, possum ? 22 : 16, pink) }
         oval(c, 0, 9, 90, 78, suit)
         for x in [-9.0, 9] { oval(c, x, 24, 20, 13, cream) }
         for x in [-17.0, 17] { oval(c, x, 34, 10, 12, ink); oval(c, x + 2, 37, 4, 4, colour(1, 1, 1)) }
@@ -134,11 +185,11 @@ public enum Hamster {
     private static func film(_ f: [CGImage], loops: Bool = false) -> Film? { Film(f, every: 1 / (loops ? 12 : fps), loops: loops) }
 
     /// Up in a flash (his ears show from the very first frame, as that's what starts the clock), a good look round, then back down just as time runs out.
-    static func visit(_ seconds: Double, _ who: Burrows.Who = .hamster, on g: Ground = Ground.all[0]) -> Film? {
+    static func visit(_ seconds: Double, _ who: Burrows.Who = .hamster, as critter: Critter = .hamster, on g: Ground = Ground.all[0]) -> Film? {
         film(frames(seconds) { t, _ in
             let rise = min(1, (t + 0.05) / 0.12), sink = min(1, max(0, (seconds - t) / 0.16)), bounce = t < 0.3 ? sin(t / 0.3 * .pi) * 0.08 : 0
             return scene(g, Pose(up: min(rise, sink) + bounce, blink: (0.55...0.65).contains(t), look: t < 0.3 ? 0 : sin((t - 0.3) * 7),
-                tilt: sin(t * 9) * 0.05, bunny: who == .bunny, disguise: who == .disguised))
+                tilt: sin(t * 9) * 0.05, bunny: who == .bunny, disguise: who == .disguised, critter: critter))
         } + [scene(g)])
     }
 
@@ -158,7 +209,7 @@ public enum Hamster {
     }
 
     /// A big bright word on the very first frame so the hit lands with your finger, then he gets what's coming.
-    static func hit(_ kind: Hit, on g: Ground = Ground.all[0]) -> Film? {
+    static func hit(_ kind: Hit, as critter: Critter = .hamster, on g: Ground = Ground.all[0]) -> Film? {
         let (text, paper, ink) = kind.word, word = Picture.key(Face(text: text, colour: paper, textColour: ink))
         return film(frames(0.5) { t, part in
             if t < 0.1 {
@@ -170,17 +221,17 @@ public enum Hamster {
             }
             let p = (t - 0.1) / 0.4, sink = max(0, (part - 0.6) / 0.4)
             switch kind {
-            case .pow: return seesStars(g, t, sink)
-            case .boing: return scene(g, Pose(up: 0.9 + p * 1.5, tilt: p * 9, grin: true)) // up, up and away
-            case .zap: return zapped(g, t, p, sink)
-            case .splat: return pied(g, p, sink)
-            case .poof: return vanishes(g, p)
+            case .pow: return seesStars(g, critter, t, sink)
+            case .boing: return scene(g, Pose(up: 0.9 + p * 1.5, tilt: p * 9, grin: true, critter: critter)) // up, up and away
+            case .zap: return zapped(g, critter, t, p, sink)
+            case .splat: return pied(g, critter, p, sink)
+            case .poof: return vanishes(g, critter, p)
             }
         } + [scene(g)])
     }
 
-    private static func seesStars(_ g: Ground, _ t: Double, _ sink: Double) -> CGImage {
-        scene(g, Pose(up: 0.92 - sink, tilt: sin(t * 30) * 0.12, squash: max(0, 1 - (t - 0.1) / 0.12), dizzy: true)) { c in
+    private static func seesStars(_ g: Ground, _ critter: Critter, _ t: Double, _ sink: Double) -> CGImage {
+        scene(g, Pose(up: 0.92 - sink, tilt: sin(t * 30) * 0.12, squash: max(0, 1 - (t - 0.1) / 0.12), dizzy: true, critter: critter)) { c in
             for n in 0..<5 where sink < 0.8 {
                 let a = t * 9 + Double(n) * 2 * .pi / 5
                 star(c, 59 + cos(a) * 44, 98 + sin(a) * 9 - sink * 40, 9)
@@ -189,9 +240,9 @@ public enum Hamster {
     }
 
     /// Hair raising. The bolts flicker and he shakes.
-    private static func zapped(_ g: Ground, _ t: Double, _ p: Double, _ sink: Double) -> CGImage {
+    private static func zapped(_ g: Ground, _ critter: Critter, _ t: Double, _ p: Double, _ sink: Double) -> CGImage {
         let on = Int(t * fps) % 2 == 0
-        return scene(g, Pose(up: 0.95 - sink, look: on ? 1 : -1, tilt: on ? 0.13 : -0.13, grin: true), tint: on && p < 0.6 ? colour(0.35, 0.1, 0.8, 0.35) : nil) { c in
+        return scene(g, Pose(up: 0.95 - sink, look: on ? 1 : -1, tilt: on ? 0.13 : -0.13, grin: true, critter: critter), tint: on && p < 0.6 ? colour(0.35, 0.1, 0.8, 0.35) : nil) { c in
             guard p < 0.7 else { return }
             c.setStrokeColor(colour(1, 0.95, 0.3)); c.setLineWidth(5); c.setLineJoin(.round)
             for side in [-1.0, 1] {
@@ -203,8 +254,8 @@ public enum Hamster {
     }
 
     /// Custard pie, straight in the face. It slides off as he goes down.
-    private static func pied(_ g: Ground, _ p: Double, _ sink: Double) -> CGImage {
-        scene(g, Pose(up: 0.95 - sink, blink: p < 0.45, squash: max(0, 0.5 - p), grin: p >= 0.45)) { c in
+    private static func pied(_ g: Ground, _ critter: Critter, _ p: Double, _ sink: Double) -> CGImage {
+        scene(g, Pose(up: 0.95 - sink, blink: p < 0.45, squash: max(0, 0.5 - p), grin: p >= 0.45, critter: critter)) { c in
             let y = 68 - p * 34 - sink * 60, cream = colour(1, 0.97, 0.88)
             guard sink < 0.7 else { return }
             for n in 0..<9 {
@@ -217,8 +268,8 @@ public enum Hamster {
     }
 
     /// Gone in a puff of smoke, stars and all. Now you see him.
-    private static func vanishes(_ g: Ground, _ p: Double) -> CGImage {
-        scene(g, p < 0.25 ? Pose(up: 0.95, blink: true) : nil) { c in
+    private static func vanishes(_ g: Ground, _ critter: Critter, _ p: Double) -> CGImage {
+        scene(g, p < 0.25 ? Pose(up: 0.95, blink: true, critter: critter) : nil) { c in
             for n in 0..<8 {
                 let a = Double(n) * .pi / 4, d = 10 + p * 38, r = 46 * (1 - p)
                 oval(c, 59 + cos(a) * d, 64 + sin(a) * d, r, r, colour(0.92, 0.88, 1, 1 - p * 0.6))
@@ -228,13 +279,13 @@ public enum Hamster {
     }
 
     /// Too slow, or the wrong burrow. A puff of dirt and a red cross.
-    static func miss(gotAway: Bool, on g: Ground = Ground.all[0]) -> Film? {
+    static func miss(gotAway: Bool, as critter: Critter = .hamster, on g: Ground = Ground.all[0]) -> Film? {
         film(frames(0.6) { t, part in
-            let peek = gotAway ? Pose(up: 0.62 * sin(part * .pi), look: 0, tilt: sin(t * 25) * 0.08, grin: true) : nil // cheeky
+            let peek = gotAway ? Pose(up: 0.62 * sin(part * .pi), look: 0, tilt: sin(t * 25) * 0.08, grin: true, critter: critter) : nil // cheeky
             return scene(g, peek, tint: colour(0.85, 0, 0, 0.45 * (1 - part))) { c in
                 for n in 0..<6 {
                     let a = Double(n) / 5 * .pi, d = part * 46
-                    oval(c, 59 + cos(a) * d, 32 + sin(a) * d, 13 * (1 - part), 13 * (1 - part), colour(0.55, 0.37, 0.2))
+                    oval(c, 59 + cos(a) * d, 32 + sin(a) * d, 13 * (1 - part), 13 * (1 - part), g.tank ? colour(0.62, 0.80, 0.93) : colour(0.55, 0.37, 0.2)) // dirt, or a splash
                 }
                 c.setStrokeColor(colour(1, 0.25, 0.2, 1 - part)); c.setLineWidth(9); c.setLineCap(.round)
                 for d in [-13.0, 13] { c.move(to: CGPoint(x: 46, y: 90 - d)); c.addLine(to: CGPoint(x: 72, y: 90 + d)) }
@@ -244,18 +295,18 @@ public enum Hamster {
     }
 
     /// Bobbing about, for the title and the end. A bit of hamdancing.
-    static func dance(_ offset: Double = 0, bunny: Bool = false, on g: Ground = Ground.all[0]) -> Film? {
+    static func dance(_ offset: Double = 0, bunny: Bool = false, as critter: Critter = .hamster, on g: Ground = Ground.all[0]) -> Film? {
         film(frames(1.6, 12) { t, _ in
             let a = t / 1.6 * 2 * .pi + offset
-            return scene(g, Pose(up: 0.95 + sin(a * 2) * 0.07, blink: (1.2...1.3).contains(t), look: sin(a), tilt: sin(a) * 0.16, grin: true, bunny: bunny))
+            return scene(g, Pose(up: 0.95 + sin(a * 2) * 0.07, blink: (1.2...1.3).contains(t), look: sin(a), tilt: sin(a) * 0.16, grin: true, bunny: bunny, critter: critter))
         }, loops: true)
     }
 
     /// Seeing stars, round and round. For the last screen, where he's had enough.
-    static func dizzy(on g: Ground) -> Film? {
+    static func dizzy(as critter: Critter = .hamster, on g: Ground) -> Film? {
         film(frames(1.5, 12) { t, _ in
             let turn = t / 1.5 * 2 * .pi
-            return scene(g, Pose(up: 0.92, tilt: sin(turn * 2) * 0.12, dizzy: true)) { c in
+            return scene(g, Pose(up: 0.92, tilt: sin(turn * 2) * 0.12, dizzy: true, critter: critter)) { c in
                 for n in 0..<5 { let a = turn + Double(n) * 2 * .pi / 5; star(c, 59 + cos(a) * 44, 98 + sin(a) * 9, 9) }
             }
         }, loops: true)

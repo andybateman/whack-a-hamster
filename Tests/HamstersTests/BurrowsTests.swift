@@ -1,4 +1,5 @@
 @testable import Hamsters
+import OpenKeypad
 import XCTest
 
 final class BurrowsTests: XCTestCase {
@@ -80,6 +81,17 @@ final class BurrowsTests: XCTestCase {
         XCTAssertEqual(best.score, 0); XCTAssertFalse(best.save(0))
         XCTAssertTrue(best.save(12)); XCTAssertFalse(best.save(12)); XCTAssertFalse(best.save(3)); XCTAssertEqual(best.score, 12)
         best.reset(); XCTAssertEqual(best.score, 0); XCTAssertTrue(best.save(5))
+    }
+
+    /// Possum mode changes who's drawn and nothing about the rules. The bunny stays a bunny, as she's on our side either way.
+    func testPossumsTurnUpAndTheBunnyStays() throws {
+        func ink(_ f: Film?) throws -> Data { try XCTUnwrap(try XCTUnwrap(f).stills(1).first?.dataProvider?.data) as Data }
+        XCTAssertNotEqual(try ink(Hamster.visit(1, as: .possum)), try ink(Hamster.visit(1)))
+        XCTAssertNotEqual(try ink(Hamster.visit(1, .disguised, as: .possum)), try ink(Hamster.visit(1, .disguised)), "her onesie matches the locals")
+        XCTAssertEqual(try ink(Hamster.visit(1, .bunny, as: .possum)), try ink(Hamster.visit(1, .bunny)))
+        XCTAssertTrue(Look(.dark, .possum).patches.allSatisfy { $0.ground.tank }, "possums come out of the water tank")
+        XCTAssertFalse(Look(.dark).patches.contains { $0.ground.tank })
+        XCTAssertEqual(Critter.hamster.other, .possum); XCTAssertEqual(Critter.possum.other, .hamster)
     }
 
     func testPresses() throws {

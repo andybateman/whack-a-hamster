@@ -7,6 +7,10 @@ struct Ground: Sendable {
     enum Extra: Sendable { case none, flowers, mushrooms, pebbles, leaves }
     let grass: RGB, blades: RGB, extra: Extra, seed: Double
     var night = false
+    /// Possums don't dig. Ours turn up in the emergency water tank, as one really did, so their hole is a green barrel with water in it.
+    var tank = false
+
+    func withTank(_ on: Bool) -> Ground { var g = self; g.tank = on; return g }
 
     static let all = [
         Ground(grass: (0.20, 0.52, 0.20), blades: (0.32, 0.68, 0.27), extra: .none, seed: 0),

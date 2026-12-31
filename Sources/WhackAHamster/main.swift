@@ -53,6 +53,7 @@ struct Panel: View {
             VStack(alignment: .leading, spacing: 8) {
                 rule("hammer.fill", "Hit the hamsters before they hide. Three misses and you're out.")
                 rule("hare.fill", "Leave the bunny alone. She costs a life, whatever she's wearing.")
+                rule("pawprint.fill", "Press Possums on the title screen to swap the hamsters for possums. Same rules, greyer.")
                 rule("circle.lefthalf.filled", "Press Light, Random or Dark on the title screen to change the scenery.")
                 rule("arrow.uturn.backward", "Hold the best score to reset it.")
             }
@@ -97,6 +98,14 @@ let words = Array(CommandLine.arguments.dropFirst())
 if words.count == 3, words[0] == "icon", let n = Int(words[1]) { save(Hamster.portrait(n, rounded: true), words[2]); exit(0) }
 if words.count == 2, words[0] == "screens" {
     let game = Game(), all = [game.pose()] + game.screens()
+    let c = CGContext(data: nil, width: 420 * all.count - 40, height: 380, bitsPerComponent: 8, bytesPerRow: 0, space: CGColorSpace(name: CGColorSpace.sRGB)!,
+                      bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue)!
+    for (x, i) in all.enumerated() { c.draw(i, in: CGRect(x: x * 420, y: 0, width: 380, height: 380)) }
+    save(c.makeImage()!, words[1]); exit(0)
+}
+
+if words.count == 2, words[0] == "possums" {
+    let all = Game().possums()
     let c = CGContext(data: nil, width: 420 * all.count - 40, height: 380, bitsPerComponent: 8, bytesPerRow: 0, space: CGColorSpace(name: CGColorSpace.sRGB)!,
                       bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue)!
     for (x, i) in all.enumerated() { c.draw(i, in: CGRect(x: x * 420, y: 0, width: 380, height: 380)) }
