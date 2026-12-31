@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+The web version shows the story film, a third cut with possum mode and the phone version in it. The film lives in the site repository, not here.
+
 ## 1.1.0
 
 A web version for phones, `web/index.html`, live at andybateman.com/hamster. Same rules and drawings, plus the tune from the story video and sound effects. It keeps its own best score in the browser. The crowds arrive sooner than on the keypad: two at 5 points, three at 15, four at 30, five at 60 and six at 100. It takes the name Whack-a-Possum in possum mode, shares a score, keeps the phone's screen on during a game and plays from a computer's keyboard (Q W E, A S D and Z X C).

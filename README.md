@@ -22,6 +22,6 @@ Released, signed and notarised. The version is in `VERSION`. Tested on one keypa
 
 - [.github/README.md](.github/README.md): the guide, which is what GitHub shows
 - `Sources/`: `OpenKeypad` talks to the keypad, `Hamsters` is the game and `WhackAHamster` is the window
-- `web/index.html`: the phone version, one self-contained file, live at https://www.andybateman.com/hamster/ (copy it to `hamster/index.html` in the site repository)
+- `web/index.html`: the phone version, one self-contained file, live at https://www.andybateman.com/hamster/ (copy it to `hamster/index.html` in the site repository, which also holds the story film it shows, `story.mp4` and `story.jpg`)
 - `build.sh`: tests, builds, signs and notarises
 - [CHANGELOG.md](CHANGELOG.md): history
