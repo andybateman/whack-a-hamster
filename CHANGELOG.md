@@ -2,7 +2,7 @@
 
 ## Unreleased
 
-A web version for phones, `web/index.html`, live at andybateman.com/hamster. Same rules and drawings, plus the tune from the story video and sound effects. It keeps its own best score in the browser.
+A web version for phones, `web/index.html`, live at andybateman.com/hamster. Same rules and drawings, plus the tune from the story video and sound effects. It keeps its own best score in the browser. The crowds arrive sooner than on the keypad: two at 5 points, three at 15, four at 30, five at 60 and six at 100.
 
 Possum mode: press Possums on the title screen and every hamster becomes a possum, popping out of a water tank. The water splashes as they go under and ripples afterwards. Same rules, same best score, and the bunny's disguise changes to match.
 
