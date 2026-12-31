@@ -15,5 +15,5 @@ Open items (as at 2026-12-31). The version is in `VERSION`.
 - Build a release with `OUT=` pointing outside this folder. It's synced and codesign refuses the app as "detritus" when it's built here. The comment at the top of `build.sh` has the details.
 - A release has three parts: the tag and GitHub release, the zip and the cask in `andybateman/homebrew-tap` (`Casks/whack-a-hamster.rb`: version and sha256).
 - The site's copy of the page (`hamster/index.html`) is a copy of `web/index.html`. Edit it here and copy it over. The story film (`story.mp4`, `story.jpg`) is only in the site repository.
-- The story film's scripts and frames are in `~/Library/Caches/open-creative-keypad/video`. That's a cache folder, so they could be cleared. Moving them into the keypad project hasn't been decided.
+- The story film's scripts and frames are in the keypad project, one folder up: `tools/story_video/`, with a README on how to make it.
 - The keypad project's own older copy of the game (`Sources/keypad-game`, one folder up) has no possum mode.
