@@ -12,7 +12,7 @@ It's a small Mac app. The game plays on the keypad itself, so you hit real butto
 
 ## No keypad? Play it on your phone
 
-There's a web version at [andybateman.com/hamster](https://www.andybateman.com/hamster/): the same rules and the same drawings, with the nine keys on your screen. It has the tune from the keypad's story video and a noise for every way a hamster can have a bad day.
+There's a web version at [andybateman.com/hamster](https://www.andybateman.com/hamster/): the same rules and the same drawings, with the nine keys on your screen. Add `?possums` to the address to open it in possum mode. It has the tune from the keypad's story video and a noise for every way a hamster can have a bad day.
 
 ## What you need
 
