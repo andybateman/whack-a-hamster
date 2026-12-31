@@ -4,7 +4,7 @@
 
 A web version for phones, `web/index.html`, live at andybateman.com/hamster. Same rules and drawings, plus the tune from the story video and sound effects. It keeps its own best score in the browser.
 
-Possum mode: press Possums on the title screen and every hamster becomes a possum, popping out of a water tank. Same rules, same best score, and the bunny's disguise changes to match.
+Possum mode: press Possums on the title screen and every hamster becomes a possum, popping out of a water tank. The water splashes as they go under and ripples afterwards. Same rules, same best score, and the bunny's disguise changes to match.
 
 The guide moved to `.github/README.md`, which is the one GitHub shows. The README is now a short summary.
 

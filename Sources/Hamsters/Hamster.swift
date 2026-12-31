@@ -32,6 +32,7 @@ public enum Hamster {
             oval(c, burrow.midX, burrow.midY, burrow.width, burrow.height, colour(0.13, 0.07, 0.03))
         }
         if let pose, pose.bunny || pose.disguise { drawBunny(pose, c) } else if let pose, pose.critter == .possum { drawPossum(pose, c) } else if let pose { draw(pose, c) }
+        if g.tank, let pose { splash(c, 1 - pose.up) }
     }
 
     /// The water tank, seen from just above: the barrel going off the bottom of the key, its rim, and water with a bit of sky in it.
@@ -44,6 +45,31 @@ public enum Hamster {
         oval(c, burrow.midX + 14, burrow.midY - 6, 50, 11, colour(0.36, 0.50, 0.62, 0.55))
         oval(c, burrow.midX - 26, burrow.midY + 5, 14, 4, colour(0.36, 0.50, 0.62, 0.4))
     }
+
+    /// The water's side of the story. Whoever is part way through the surface, coming or going, throws up foam and a few drops. The
+    /// lower they are the further the drops have flown, and they land as the head goes under. Making a splash, for once, isn't a compliment.
+    private static func splash(_ c: CGContext, _ under: Double) {
+        guard under > 0.08 else { return }
+        let d = min(1, under), lift = sin(d * .pi)
+        oval(c, burrow.midX, burrow.midY + 6, 44 + lift * 40, 5 + lift * 6, colour(0.86, 0.94, 1, 0.75 * lift))
+        for n in 0..<6 {
+            let side = n % 2 == 0 ? -1.0 : 1.0, rank = Double(n / 2), size = 7 - rank - d * 2
+            oval(c, burrow.midX + side * (20 + rank * 11 + d * 12), burrow.midY + 8 + lift * (20 + rank * 9), size, size * 1.25, colour(0.62, 0.80, 0.93, 0.9))
+        }
+    }
+
+    /// Two rings spreading across the tank and fading, for the moment after somebody's gone under.
+    private static func ripples(_ c: CGContext, _ part: Double) {
+        c.setLineWidth(2.5)
+        for delay in [0.0, 0.3] where part > delay {
+            let p = (part - delay) / (1 - delay), w = burrow.width * (0.25 + 0.65 * p), h = burrow.height * (0.25 + 0.65 * p)
+            c.setStrokeColor(colour(0.70, 0.86, 0.96, 0.8 * (1 - p)))
+            c.strokeEllipse(in: CGRect(x: burrow.midX - w / 2, y: burrow.midY - h / 2, width: w, height: h))
+        }
+    }
+
+    /// The frames that go on the end of a film when it finishes with somebody sinking. Only tanks have water, so burrows get none.
+    private static func settles(_ g: Ground) -> [CGImage] { g.tank ? frames(0.35) { _, part in scene(g) { ripples($0, part) } } : [] }
 
     /// Grass, a burrow and whoever's in it.
     static func scene(_ g: Ground, _ pose: Pose? = nil, tint: CGColor? = nil, extra: (CGContext) -> Void = { _ in }) -> CGImage {
@@ -174,7 +200,7 @@ public enum Hamster {
             if t < 0.15 { return word }
             let sink = max(0, (part - 0.7) / 0.3)
             return scene(g, Pose(up: 1 - sink, tilt: sin(t * 14) * 0.07, bunny: true, sad: true), tint: colour(0.85, 0, 0, 0.4 * (1 - part)))
-        } + [scene(g)])
+        } + settles(g) + [scene(g)])
     }
 
     /// Drawn at the full rate unless told otherwise. Dancing looks fine at half and costs half.
@@ -190,7 +216,7 @@ public enum Hamster {
             let rise = min(1, (t + 0.05) / 0.12), sink = min(1, max(0, (seconds - t) / 0.16)), bounce = t < 0.3 ? sin(t / 0.3 * .pi) * 0.08 : 0
             return scene(g, Pose(up: min(rise, sink) + bounce, blink: (0.55...0.65).contains(t), look: t < 0.3 ? 0 : sin((t - 0.3) * 7),
                 tilt: sin(t * 9) * 0.05, bunny: who == .bunny, disguise: who == .disguised, critter: critter))
-        } + [scene(g)])
+        } + settles(g) + [scene(g)])
     }
 
     /// Ways for a hamster to have a bad day. All of them are back at work within the second.
@@ -227,7 +253,7 @@ public enum Hamster {
             case .splat: return pied(g, critter, p, sink)
             case .poof: return vanishes(g, critter, p)
             }
-        } + [scene(g)])
+        } + (kind == .boing || kind == .poof ? [] : settles(g)) + [scene(g)]) // those two leave by air, so the water's left in peace
     }
 
     private static func seesStars(_ g: Ground, _ critter: Critter, _ t: Double, _ sink: Double) -> CGImage {
@@ -291,7 +317,7 @@ public enum Hamster {
                 for d in [-13.0, 13] { c.move(to: CGPoint(x: 46, y: 90 - d)); c.addLine(to: CGPoint(x: 72, y: 90 + d)) }
                 c.strokePath()
             }
-        } + [scene(g)])
+        } + (gotAway ? settles(g) : []) + [scene(g)])
     }
 
     /// Bobbing about, for the title and the end. A bit of hamdancing.
