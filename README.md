@@ -1,7 +1,7 @@
 # Whack-a-Hamster
 
 <!-- Project metadata: read by the project tools, hidden when the README is rendered.
-**Keywords:** Whack-a-Hamster, whack-a-mole, hamster game, possum mode, web version, MX Creative Keypad, MX Creative Console, Logitech, LCD keys, macOS app, Swift, HID++, notarised, open source
+**Keywords:** Whack-a-Hamster, whack-a-mole, hamster game, possum mode, web version, MX Creative Keypad, MX Creative Console, Logitech, LCD keys, macOS app, Swift, HID++, notarised, Homebrew cask, story film, phone game, open source
 **Status:** Active
 **Start Date:** 2026-12-28
 **Last Updated:** 2026-12-31
@@ -16,7 +16,7 @@ Nine little screens you can hit. It would have been rude not to.
 
 ## Status
 
-Released, signed and notarised. The version is in `VERSION`. Tested on one keypad and one Apple Mac (as at 2026-12-28).
+Released, signed and notarised, on GitHub and Homebrew. The version is in `VERSION`. Possum mode and the web version haven't been played on the real keypad or a real phone (as at 2026-12-31). Open items: [HANDOVER.md](HANDOVER.md).
 
 ## Where things live
 
