@@ -31,8 +31,8 @@ public enum Hamster {
             oval(c, burrow.midX, burrow.midY, burrow.width + 12, burrow.height + 10, colour(0.50, 0.33, 0.17))
             oval(c, burrow.midX, burrow.midY, burrow.width, burrow.height, colour(0.13, 0.07, 0.03))
         }
+        if g.tank, let pose { splash(c, 1 - pose.up) } // before whoever it is, so the water stays behind them and off their face
         if let pose, pose.bunny || pose.disguise { drawBunny(pose, c) } else if let pose, pose.critter == .possum { drawPossum(pose, c) } else if let pose { draw(pose, c) }
-        if g.tank, let pose { splash(c, 1 - pose.up) }
     }
 
     /// The water tank, seen from just above: the barrel going off the bottom of the key, its rim, and water with a bit of sky in it.
@@ -48,13 +48,14 @@ public enum Hamster {
 
     /// The water's side of the story. Whoever is part way through the surface, coming or going, throws up foam and a few drops. The
     /// lower they are the further the drops have flown, and they land as the head goes under. Making a splash, for once, isn't a compliment.
+    /// It's drawn behind them and wider than they are, so it shows round the edges and never across a face.
     private static func splash(_ c: CGContext, _ under: Double) {
         guard under > 0.08 else { return }
         let d = min(1, under), lift = sin(d * .pi)
-        oval(c, burrow.midX, burrow.midY + 6, 44 + lift * 40, 5 + lift * 6, colour(0.86, 0.94, 1, 0.75 * lift))
+        oval(c, burrow.midX, burrow.midY + 6, 64 + lift * 32, 6 + lift * 7, colour(0.86, 0.94, 1, 0.75 * lift))
         for n in 0..<6 {
             let side = n % 2 == 0 ? -1.0 : 1.0, rank = Double(n / 2), size = 7 - rank - d * 2
-            oval(c, burrow.midX + side * (20 + rank * 11 + d * 12), burrow.midY + 8 + lift * (20 + rank * 9), size, size * 1.25, colour(0.62, 0.80, 0.93, 0.9))
+            oval(c, burrow.midX + side * (30 + rank * 9 + d * 8), burrow.midY + 8 + lift * (20 + rank * 9), size, size * 1.25, colour(0.62, 0.80, 0.93, 0.9))
         }
     }
 
@@ -309,7 +310,7 @@ public enum Hamster {
         film(frames(0.6) { t, part in
             let peek = gotAway ? Pose(up: 0.62 * sin(part * .pi), look: 0, tilt: sin(t * 25) * 0.08, grin: true, critter: critter) : nil // cheeky
             return scene(g, peek, tint: colour(0.85, 0, 0, 0.45 * (1 - part))) { c in
-                for n in 0..<6 {
+                for n in 0..<6 where !(gotAway && g.tank) { // a possum ducking back makes his own splash, and a puff here would cover him
                     let a = Double(n) / 5 * .pi, d = part * 46
                     oval(c, 59 + cos(a) * d, 32 + sin(a) * d, 13 * (1 - part), 13 * (1 - part), g.tank ? colour(0.62, 0.80, 0.93) : colour(0.55, 0.37, 0.2)) // dirt, or a splash
                 }
