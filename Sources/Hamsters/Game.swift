@@ -6,11 +6,11 @@ import OpenKeypad
 /// Whack-a-mole on the keypad, starring hamsters (the moles were on a break, digging holes). Hit them before they hide.
 /// They get faster and turn up in bigger crowds. The bunny is a friend: hit her and it
 /// costs a life, as does a miss. Three and you're out.
-/// Any picture button starts a game, apart from the title screen's Light, Random and Dark, which pick the look, and Possums, which
+/// Any picture button starts a game apart from four on the title screen: Light, Random and Dark pick the look and Possums
 /// swaps every hamster for a possum and every burrow for a water tank. The page buttons step through the looks too and holding left quits.
-/// After that left quits, and right goes back a step: from the game to the score, then to the title.
+/// After that left quits and right goes back a step: from the game to the score, then to the title.
 public final class Game {
-    /// What to tell the person at the Mac, and what to do when they quit from the panel.
+    /// What to tell the person at the Mac and what to do when they quit from the panel.
     public enum News { case looking, ready(firmware: String), unplugged, trouble(Keypad.Trouble) }
     public var onNews: ((News) -> Void)?, onQuit: (() -> Void)?
     public var best: Int { Best.usual.score }
@@ -50,7 +50,7 @@ public final class Game {
             case .disconnected: onNews?(.unplugged); forget()
             case .trouble(let t): onNews?(.trouble(t))
             case .down("left") where titles: holdToQuit = Timer.scheduledTimer(withTimeInterval: 1, repeats: false) { [self] _ in quit() }
-            case .up("left"): if let hold = holdToQuit { hold.invalidate(); holdToQuit = nil; step(-1) } // on the way up, or holding to quit would change the look too
+            case .up("left"): if let hold = holdToQuit { hold.invalidate(); holdToQuit = nil; step(-1) } // on the way up. On the way down, holding to quit would change the look too
             case .down("right") where titles: step(1)
             case .down("left"): quit()
             case .down("right") where waiting: welcome()
@@ -123,7 +123,7 @@ public final class Game {
         set(cards, [1: look.dancer, 9: look.friend])
     }
 
-    /// Top right on the title screen. Gold means the possums are in, and the dancer next door changes to prove it.
+    /// Top right on the title screen. Gold means the possums are in and the dancer next door changes to prove it.
     static let possumKey = "3"
 
     func swap() { critter = critter.other; critter.save(); welcome() }

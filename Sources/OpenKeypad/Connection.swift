@@ -55,7 +55,7 @@ final class Connection {
         guard r == kIOReturnSuccess else { throw KeypadError.open(r) }
         post.connection = self
         post.signUp(device)
-        // Common modes, or an open menu or a dragged window would hold up the panel's answers until we thought it had gone
+        // Common modes. Otherwise an open menu or a dragged window would hold up the panel's answers until we thought it had gone
         IOHIDDeviceScheduleWithRunLoop(device, CFRunLoopGetMain(), CFRunLoopMode.commonModes.rawValue)
     }
 

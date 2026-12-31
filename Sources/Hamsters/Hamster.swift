@@ -35,7 +35,7 @@ public enum Hamster {
         if let pose, pose.bunny || pose.disguise { drawBunny(pose, c) } else if let pose, pose.critter == .possum { drawPossum(pose, c) } else if let pose { draw(pose, c) }
     }
 
-    /// The water tank, seen from just above: the barrel going off the bottom of the key, its rim, and water with a bit of sky in it.
+    /// The water tank, seen from just above: the barrel going off the bottom of the key, its rim and water with a bit of sky in it.
     /// The opening is the burrow's size exactly, so whoever climbs out is cut off at the same lip. Tanks for the memories.
     private static func drawTank(_ c: CGContext) {
         c.setFillColor(colour(0.07, 0.33, 0.27)); c.fill(CGRect(x: burrow.minX - 6, y: 0, width: burrow.width + 12, height: burrow.midY))
@@ -47,7 +47,7 @@ public enum Hamster {
     }
 
     /// The water's side of the story. Whoever is part way through the surface, coming or going, throws up foam and a few drops. The
-    /// lower they are the further the drops have flown, and they land as the head goes under. Making a splash, for once, isn't a compliment.
+    /// lower they are the further the drops have flown. They land as the head goes under. Making a splash, for once, isn't a compliment.
     /// It's drawn behind them and wider than they are, so it shows round the edges and never across a face.
     private static func splash(_ c: CGContext, _ under: Double) {
         guard under > 0.08 else { return }
@@ -217,7 +217,7 @@ public enum Hamster {
             let rise = min(1, (t + 0.05) / 0.12), sink = min(1, max(0, (seconds - t) / 0.16)), bounce = t < 0.3 ? sin(t / 0.3 * .pi) * 0.08 : 0
             return scene(g, Pose(up: min(rise, sink) + bounce, blink: (0.55...0.65).contains(t), look: t < 0.3 ? 0 : sin((t - 0.3) * 7),
                 tilt: sin(t * 9) * 0.05, bunny: who == .bunny, disguise: who == .disguised, critter: critter))
-        } + [scene(g)]) // no ripples here: a hit or a getaway always takes over before the end, and each has its own
+        } + [scene(g)]) // no ripples here: a hit or a getaway always takes over before the end and each has its own
     }
 
     /// Ways for a hamster to have a bad day. All of them are back at work within the second.
@@ -305,14 +305,14 @@ public enum Hamster {
         }
     }
 
-    /// Too slow, or the wrong burrow. A puff of dirt and a red cross.
+    /// Too slow or the wrong burrow. A puff of dirt and a red cross.
     static func miss(gotAway: Bool, as critter: Critter = .hamster, on g: Ground = Ground.all[0]) -> Film? {
         film(frames(0.6) { t, part in
             let peek = gotAway ? Pose(up: 0.62 * sin(part * .pi), look: 0, tilt: sin(t * 25) * 0.08, grin: true, critter: critter) : nil // cheeky
             return scene(g, peek, tint: colour(0.85, 0, 0, 0.45 * (1 - part))) { c in
-                for n in 0..<6 where !(gotAway && g.tank) { // a possum ducking back makes his own splash, and a puff here would cover him
+                for n in 0..<6 where !(gotAway && g.tank) { // a possum ducking back makes his own splash and a puff here would cover him
                     let a = Double(n) / 5 * .pi, d = part * 46
-                    oval(c, 59 + cos(a) * d, 32 + sin(a) * d, 13 * (1 - part), 13 * (1 - part), g.tank ? colour(0.62, 0.80, 0.93) : colour(0.55, 0.37, 0.2)) // dirt, or a splash
+                    oval(c, 59 + cos(a) * d, 32 + sin(a) * d, 13 * (1 - part), 13 * (1 - part), g.tank ? colour(0.62, 0.80, 0.93) : colour(0.55, 0.37, 0.2)) // dirt or a splash
                 }
                 c.setStrokeColor(colour(1, 0.25, 0.2, 1 - part)); c.setLineWidth(9); c.setLineCap(.round)
                 for d in [-13.0, 13] { c.move(to: CGPoint(x: 46, y: 90 - d)); c.addLine(to: CGPoint(x: 72, y: 90 + d)) }

@@ -32,7 +32,7 @@ public final class Keypad {
     private var live: Connection?, layout: Layout?, timer: DispatchSourceTimer?, lastFeed = Date.distantPast, misses = 0, stumbles = 0
     private var faces: [Int: CGImage] = [:], brightness: Int?, found: Int?, shown = Rest.Level.awake
     private var films: [Int: Film] = [:], filmTimer: DispatchSourceTimer?, onScreen: [Int: Int] = [:], started: [Int: UInt64] = [:], fresh = Set<Int>()
-    /// When each key last went by itself, and how many are still waiting to.
+    /// When each key last went by itself and how many are still waiting to.
     private var sent: [Int: UInt64] = [:], queue = 0
     private var flash: Flash?, still = false
     /// The last whole panel sent, kept so only what's changed needs drawing. `painted` says what's on each key.
@@ -241,7 +241,7 @@ public final class Keypad {
         do {
             try c.findFeatures()
             let l = try c.layout(), version = try c.firmware()
-            if found == nil { // only once, or we'd take our own dimming for normal
+            if found == nil { // only once. Twice and we'd take our own dimming for normal
                 let b = try c.request(Wire.hidpp(c.features.brightness, 1))
                 found = Rest.normal(read: Int(b[0]) << 8 | Int(b[1]))
             }
@@ -301,7 +301,7 @@ public final class Keypad {
         }
     }
 
-    /// Wakes up only when some key has a new frame due. When every film has finished, or nobody's about to watch the ones that loop, there's
+    /// Wakes up only when some key has a new frame due. When every film has finished or nobody's about to watch the ones that loop, there's
     /// nothing to do and it does it properly.
     private func playFilms(after seconds: Double = 0) {
         filmTimer?.cancel(); filmTimer = nil
@@ -324,7 +324,7 @@ public final class Keypad {
     /// Room for a film: 1 to 9.
     private func place(_ key: Int, _ l: Layout) -> Rect? { l.keys.indices.contains(key - 1) ? l.keys[key - 1] : nil }
 
-    /// Keys take turns, one small picture each, and a film that's just started jumps the queue: that's usually a hit and nobody likes a late punchline.
+    /// Keys take turns, one small picture each. A film that's just started jumps the queue: that's usually a hit and nobody likes a late punchline.
     /// The big picture of the whole panel can take 90 ms and holds up the next hit, so it's only for a crowd or for when everything has to land at once.
     private func nextFrames() {
         // After a gap the panel may be back on its logo. tick() sorts that out first

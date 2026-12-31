@@ -4,7 +4,7 @@
 
 Whack-a-mole for the nine screen keys of the Logitech MX Creative Keypad, starring hamsters. The moles were on a break.
 
-It's a small Mac app. The game plays on the keypad itself, so you hit real buttons with real hamsters on them. (Real buttons. Drawn hamsters.)
+It's a small Mac app. The game plays on the keypad itself, so you hit real buttons with real hamsters on them (the buttons are real, the hamsters are drawn).
 
 <p align="center"><img src="../docs/panel.jpg" width="420" alt="The keypad showing the end of a game: score 144, a new best, with a hamster dancing"></p>
 
@@ -42,7 +42,7 @@ It starts gently and gets very hard by 200.
 
 ### Possum mode
 
-Press **Possums** on the title screen and every hamster becomes a possum, popping out of a green water tank. It turns gold when they're in, and it's remembered for next time. The rules and the best score are the same. The bunny stays a bunny, though past 100 her onesie is a possum one.
+Press **Possums** on the title screen and every hamster becomes a possum in a green water tank. The button turns gold when they're in and it's remembered for next time. The rules and the best score are the same. The bunny stays a bunny, though past 100 her onesie is a possum one.
 
 It's there for the New Zealanders, where possums are a pest and whacking them is close to a civic duty. The tank is from life: one turned up in ours.
 
